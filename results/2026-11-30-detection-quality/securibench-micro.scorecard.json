@@ -12,7 +12,7 @@
   "fpr": "10.0%",
   "score": "78.4%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 588,
+  "elapsed_ms": 507,
   "categories": [
     {
       "category": "aliasing",
