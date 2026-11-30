@@ -85,6 +85,7 @@
       "xss_template_literal"
     ],
     "juice-shop": [
+      "routes/fileServer.ts",
       "routes/login.ts",
       "routes/profileImageUrlUpload.ts",
       "routes/redirect.ts",
