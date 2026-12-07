@@ -40,8 +40,8 @@
 | cognium-ai + qwen3-coder:30b | Ollama | 18 GB | `--llm-discovery --cloned-only` | 1s | **79.8%** (95/119) | 87.0% | 84.6% | 74.2% | 66.7% | ~2h | 2026-05-21 |
 | cognium-ai + gpt-oss:20b | Ollama | 13 GB | `--llm-discovery --cloned-only` | 1s | **81.5%** (97/119) | 90.7% | 69.2% | 83.9% | 61.9% | ~2h 1m | 2026-05-28 |
 | cognium-ai + qwen3-coder-next | Ollama | 51 GB | `--llm-discovery --cloned-only` | 2s | ⚠️ OOM | — | — | — | — | — | 2026-05-28 |
-| cognium-ai + kimi-k2.6 | llmproxy.xus.one | cloud | `--llm-discovery --cloned-only` | 1s | **71.4%** (85/119) | 83.3% | 61.5% | 64.5% | 57.1% | ~2h | 2026-05-29 |
-| cognium-ai + claude-opus-latest | llmproxy.xus.one | cloud | `--llm-discovery --cloned-only` | 1s | **87.4%** (104/119) | 92.6% | 84.6% | 87.1% | 76.2% | ~10m 36s | 2026-05-29 |
+| cognium-ai + kimi-k2.6 | Cognium LLM gateway | cloud | `--llm-discovery --cloned-only` | 1s | **71.4%** (85/119) | 83.3% | 61.5% | 64.5% | 57.1% | ~2h | 2026-05-29 |
+| cognium-ai + claude-opus-latest | Cognium LLM gateway | cloud | `--llm-discovery --cloned-only` | 1s | **87.4%** (104/119) | 92.6% | 84.6% | 87.1% | 76.2% | ~10m 36s | 2026-05-29 |
 | cognium-ai + qwen3-coder-30b 4bit | mlx-lm (Apple MLX) | 16 GB | `--llm-discovery --cloned-only` | 1s | **79.0%** (94/119) | 85.2% | 84.6% | 74.2% | 66.7% | 9m 2s | 2026-05-29 |
 | cognium-ai + devstral-small-2507 4bit | mlx-lm (Apple MLX) | ~11 GB | `--llm-discovery --cloned-only` | 1s | **79.0%** (94/119) | 87.0% | 76.9% | 74.2% | 66.7% | ~9m | 2026-05-29 |
 
@@ -118,5 +118,5 @@ Findings are static SAST results (corpus runner uses LLM model label only; actua
 
 | Item | Status |
 |---|---|
-| Cloud models (cognium/kimi-k2.6, cognium/claude-opus-latest) | Not yet run; via llmproxy.xus.one |
+| Cloud models (cognium/kimi-k2.6, cognium/claude-opus-latest) | Not yet run; via the Cognium LLM gateway |
 | qwen3-coder-next CWE run | Blocked: OOM — requires 64GB+ RAM (model is 51GB) |
