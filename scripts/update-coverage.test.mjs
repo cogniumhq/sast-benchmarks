@@ -83,3 +83,56 @@ test('a scorecard without detected_cases does not wipe coverage', () => {
   const coverage = JSON.parse(fs.readFileSync(path.join(dir, 'coverage.json'), 'utf8'));
   assert.deepEqual(coverage.corpora['bash-synthetic'], ['old.sh']);
 });
+
+test('a corpus that drops out of the run is lost coverage, not silent shrinkage', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coverage-'));
+  fs.writeFileSync(path.join(dir, 'coverage.json'), JSON.stringify({
+    corpora: { pygoat: ['introduction/views.py:cmd_lab'] },
+  }));
+  writeRun(dir, [
+    { corpus: 'other-corpus', detected_cases: [] },
+  ]);
+  let failed = false;
+  try { run(dir); }
+  catch (e) {
+    failed = true;
+    assert.equal(e.status, 1);
+    assert.match(e.stdout, /corpus absent from this run/);
+  }
+  assert.equal(failed, true);
+  const lost = fs.readFileSync(path.join(dir, 'lost.md'), 'utf8');
+  assert.match(lost, /corpus absent from this run/);
+  assert.match(lost, /cmd_lab/);
+  // The lost case stays recorded: dropping it would bless the shrinkage.
+  const coverage = JSON.parse(fs.readFileSync(path.join(dir, 'coverage.json'), 'utf8'));
+  assert.deepEqual(coverage.corpora.pygoat, ['introduction/views.py:cmd_lab']);
+});
+
+test('omitting --run is a usage error, as is an unreadable run summary', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coverage-'));
+  fs.writeFileSync(path.join(dir, 'coverage.json'), JSON.stringify({ corpora: {} }));
+  try {
+    execFileSync(process.execPath, [script, '--coverage', path.join(dir, 'coverage.json')], { encoding: 'utf8' });
+    assert.fail('expected non-zero exit');
+  } catch (e) {
+    assert.equal(e.status, 2);
+    assert.match(e.stderr, /usage/);
+  }
+  const missing = path.join(dir, 'absent.json');
+  try {
+    execFileSync(process.execPath, [script, '--run', missing, '--coverage', path.join(dir, 'coverage.json')], { encoding: 'utf8' });
+    assert.fail('expected non-zero exit');
+  } catch (e) {
+    assert.equal(e.status, 2);
+    assert.match(e.stderr, /not found/);
+  }
+  const bad = path.join(dir, 'bad.json');
+  fs.writeFileSync(bad, 'not json');
+  try {
+    execFileSync(process.execPath, [script, '--run', bad, '--coverage', path.join(dir, 'coverage.json')], { encoding: 'utf8' });
+    assert.fail('expected non-zero exit');
+  } catch (e) {
+    assert.equal(e.status, 2);
+    assert.match(e.stderr, /not valid JSON/);
+  }
+});
