@@ -225,10 +225,9 @@ jobs:
   report:
     name: report
     needs: [build, scan]
-    # always(): a corpus that crashed or hung must still reach the comparison,
-    # because an errored corpus IS a regression. Skipping the report on a failed
-    # matrix would turn the loudest failures into silence.
-    if: ${{ always() }}
+    # Report missing scorecards when a corpus crashes after a successful build.
+    # If the build failed, no corpus ran and there is no measurement to compare.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     # contents: write is only for the nightly and monthly commits. Fork pull requests still
     # receive a read-only token, and the publish step does not run on a pull request.
     permissions:
@@ -278,29 +277,31 @@ jobs:
       # case baseline/coverage.json already recorded, sets regressed.
       - name: Compare against baseline
         id: compare
-        if: ${{ !cancelled() }}
         run: |
           f="results/${{ steps.date.outputs.day }}-detection-quality/run-summary.json"
           echo "summary_file=$f" >> "$GITHUB_OUTPUT"
-          if node scripts/compare-baseline.mjs --run "$f" --markdown /tmp/report.md --defects /tmp/defects.md; then
-            echo "regressed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "regressed=true" >> "$GITHUB_OUTPUT"
+          compare_status=0
+          node scripts/compare-baseline.mjs --run "$f" --markdown /tmp/report.md --defects /tmp/defects.md || compare_status=$?
+          if [ "$compare_status" -gt 1 ]; then
+            echo "::error::Baseline comparison could not read or compare the measurement"
+            exit "$compare_status"
           fi
-          if [ -f /tmp/defects.md.count ]; then
-            echo "undetected=$(cat /tmp/defects.md.count)" >> "$GITHUB_OUTPUT"
-          else
-            echo "undetected=0" >> "$GITHUB_OUTPUT"
+          if [ ! -s /tmp/report.md ]; then
+            echo "::error::Baseline comparison did not write a report"
+            exit 2
           fi
-          # Union today's detections into baseline/coverage.json. A case that
-          # was covered and is now missed fails the run; the case stays in the
-          # file. New detections are recorded either way, and the publish step
-          # commits the grown file.
-          if node scripts/update-coverage.mjs --run "$f" --write --lost /tmp/coverage-lost.md; then
-            echo "coverage_lost=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "coverage_lost=true" >> "$GITHUB_OUTPUT"
-            echo "regressed=true" >> "$GITHUB_OUTPUT"
+          # Record new detections and preserve previously covered cases.
+          coverage_status=0
+          node scripts/update-coverage.mjs --run "$f" --write --lost /tmp/coverage-lost.md || coverage_status=$?
+          if [ "$coverage_status" -gt 1 ]; then
+            echo "::error::Coverage comparison could not read or compare the measurement"
+            exit "$coverage_status"
+          fi
+          if [ ! -s /tmp/coverage-lost.md ]; then
+            echo "::error::Coverage comparison did not write a report"
+            exit 2
+          fi
+          if [ "$coverage_status" -eq 1 ]; then
             {
               echo ""
               echo "### Coverage lost"
@@ -308,9 +309,18 @@ jobs:
               cat /tmp/coverage-lost.md
             } >> /tmp/report.md
           fi
+          if [ -f /tmp/defects.md.count ]; then
+            echo "undetected=$(cat /tmp/defects.md.count)" >> "$GITHUB_OUTPUT"
+          else
+            echo "undetected=0" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$compare_status" -eq 1 ] || [ "$coverage_status" -eq 1 ]; then
+            echo "regressed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "regressed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Summary
-        if: ${{ !cancelled() }}
         run: |
           cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
           f=${{ steps.compare.outputs.summary_file }}
@@ -345,7 +355,7 @@ jobs:
       # github-script rather than the gh CLI: this job runs in a container that
       # has no gh binary, and a JS action runs on the node the runner mounts in.
       - name: File, update or resolve the defect
-        if: ${{ !cancelled() && steps.compare.outputs.regressed != '' }}
+        if: ${{ success() && steps.compare.outputs.regressed != '' }}
         uses: actions/github-script@v7
         with:
           # Defects belong where the fix lands. Without a cross-repo token the
@@ -422,7 +432,7 @@ jobs:
       # week, and Juliet alone is hundreds of cases. The count is cases the
       # scan did not detect that are not already in the baseline missed list.
       - name: Log undetected cases as defects
-        if: ${{ !cancelled() && steps.compare.outputs.undetected != '0' && steps.compare.outputs.undetected != '' }}
+        if: ${{ success() && steps.compare.outputs.undetected != '0' && steps.compare.outputs.undetected != '' }}
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.COGNIUM_DEV_ISSUES_TOKEN || github.token }}
@@ -479,7 +489,7 @@ jobs:
       # This step is before the regression failure so a red month is still
       # recorded. Pull requests do not reach it.
       - name: Publish the dated result set
-        if: ${{ (env.PUBLISH_RESULTS == 'true' || env.PUBLISH_SWEEP == 'true') && !cancelled() }}
+        if: ${{ success() && (env.PUBLISH_RESULTS == 'true' || env.PUBLISH_SWEEP == 'true') }}
         # The container's default shell is `sh -e` (dash), which has no pipefail:
         # without this the step dies on its first line and nothing is published
         # (2026-11-01 run, job 124835372264: "set: Illegal option -o pipefail").
