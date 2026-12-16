@@ -26,13 +26,15 @@ for (let i = 2; i < process.argv.length; i += 1) {
   const a = process.argv[i];
   if (!a.startsWith('--')) continue;
   const next = process.argv[i + 1];
-  if (next && !next.startsWith('--')) { args.set(a.slice(2), next); i += 1; } else args.set(a.slice(2), 'true');
+  if (next !== undefined && !next.startsWith('--')) { args.set(a.slice(2), next); i += 1; } else args.set(a.slice(2), 'true');
 }
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const inDir = args.get('in');
 const outDir = args.get('out');
 const version = args.get('version') || 'unknown';
+const cli = args.get('cli-name') || 'cognium-dev';
+const engineVersion = args.get('engine-version');
 const sha = args.get('sha') || '';
 const ref = args.get('ref') || '';
 const baselinePath = path.resolve(root, args.get('baseline') || 'baseline/detection-quality.json');
@@ -121,8 +123,9 @@ const pct = (n, d) => (d > 0 ? `${((n / d) * 100).toFixed(1)}%` : '0.0%');
 const summary = {
   run_at: new Date().toISOString(),
   tool: {
-    name: 'cognium-dev',
+    name: cli,
     version,
+    ...(engineVersion ? { engine_version: engineVersion } : {}),
     // The version string alone could not tell a dispatch of tag
     // cognium-dev-v4.17.0 from a main build whose label had gone stale.
     ...(sha ? { sha } : {}),

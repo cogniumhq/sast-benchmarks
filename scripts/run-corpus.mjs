@@ -331,14 +331,23 @@ function fetchArchive({ corpus, url, sha256, stripTo }) {
 const cweNum = (v) => { const m = String(v ?? '').match(/(\d+)/); return m ? Number(m[1]) : null; };
 
 /**
- * The version line is `cognium-dev vX.Y.Z` and nothing else. The first semver
+ * Match the exact CLI version line. The first semver
  * in the blob is not safe: a warning above that line once had to be ruled out,
  * and a dispatch of tag cognium-dev-v4.17.0 is a real 4.17.0, which only the
  * build SHA distinguishes from a stale label.
  */
 export function toolVersion(text) {
-  const line = String(text).split(/\r?\n/).map(l => l.trim()).find(l => /^cognium-dev v\d+\.\d+\.\d+$/.test(l));
-  return line ? line.slice('cognium-dev v'.length) : null;
+  return cliIdentity(text)?.version ?? null;
+}
+
+export function cliIdentity(text) {
+  const output = String(text).split(/\r?\n/).map(line => line.trim()).join('\n');
+  const legacy = output.match(/^cognium-dev v(\d+\.\d+\.\d+)\r?$/m)?.[1];
+  if (legacy) return { name: 'cognium-dev', version: legacy };
+  const version = output.match(/^cognium (\d+\.\d+\.\d+)\r?$/m)?.[1];
+  if (!version) return null;
+  const engine = output.match(/^circle-ir (\d+\.\d+\.\d+)\r?$/m)?.[1];
+  return { name: 'cognium', version, ...(engine ? { engine_version: engine } : {}) };
 }
 
 /**
@@ -568,7 +577,7 @@ function scan(dir) {
   const opts = { encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] };
   try {
     try {
-      execFileSync('node', [cli, 'scan', dir, '-f', 'json', '-o', out], opts);
+      execFileSync(process.execPath, [cli, 'scan', dir, '-f', 'json', '-o', out], opts);
     } catch (e) {
       // cognium-dev exits 1 when it finds anything (0 = clean, 1 = findings,
       // 2 = error), so on deliberately vulnerable code a *successful* scan
@@ -822,12 +831,9 @@ const sum = (k, list = headline) => list.reduce((a, r) => a + r[k], 0);
 const totals = { total_cases: sum('tests'), true_positives: sum('tp'), true_negatives_known: sum('tn'), false_positives: sum('fp'), false_negatives: sum('fn') };
 const pct = (n, d) => (d > 0 ? `${((n / d) * 100).toFixed(1)}%` : '0.0%');
 
-// `--version` prints `cognium-dev vX.Y.Z`, then a build line, then attribution.
-// Only that first shape counts. A semver anywhere else in the output is not
-// the engine that ran.
-let version = 'unknown';
+let identity = { name: 'cognium-dev', version: 'unknown' };
 try {
-  version = toolVersion(execFileSync('node', [cli, '--version'], { encoding: 'utf8' })) ?? 'unknown';
+  identity = cliIdentity(execFileSync(process.execPath, [cli, '--version'], { encoding: 'utf8' })) ?? identity;
 } catch { /* keep unknown */ }
 
 const summary = {
@@ -835,8 +841,7 @@ const summary = {
   // The CLI path is a throwaway build location. The version plus the commit
   // and ref, when the caller passes them, say which engine ran.
   tool: {
-    name: 'cognium-dev',
-    version,
+    ...identity,
     ...(args.get('sha') ? { sha: args.get('sha') } : {}),
     ...(args.get('ref') ? { ref: args.get('ref') } : {}),
   },
@@ -866,7 +871,7 @@ const summary = {
 fs.writeFileSync(path.join(outDir, 'run-summary.json'), JSON.stringify(summary, null, 2));
 
 console.log(`\n${'='.repeat(72)}`);
-console.log(`cognium-dev ${version} — ${scored.length} corpora, ${totals.total_cases} cases`);
+console.log(`${identity.name} ${identity.version} — ${scored.length} corpora, ${totals.total_cases} cases`);
 console.log(`TP ${totals.true_positives}  FN ${totals.false_negatives}  FP ${totals.false_positives}  TN ${totals.true_negatives_known}`);
 console.log(`overall TPR ${summary.summary.overall_tpr}   FPR ${summary.summary.overall_fpr}   ${(summary.summary.total_elapsed_ms / 1000).toFixed(1)}s`);
 if (excluded.length) { const x = summary.summary.excluded_from_overall; console.log(`not in overall: ${x.corpora.join(', ')} — ${x.total_cases} cases, TPR ${x.tpr}`); }

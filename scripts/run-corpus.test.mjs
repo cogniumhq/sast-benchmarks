@@ -75,6 +75,7 @@ test('the engine version is the cognium-dev line, not an earlier semver', () => 
   ].join('\n');
   assert.equal(toolVersion(text), '4.19.0');
   assert.equal(toolVersion('v4.17.0\n'), null);
+  assert.equal(toolVersion('cognium 5.1.2\ncircle-ir 4.27.0\n'), '5.1.2');
 });
 
 test('Cognium 5 findings are scored from results alongside the file status ledger', () => {

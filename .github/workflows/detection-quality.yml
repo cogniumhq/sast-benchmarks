@@ -46,6 +46,7 @@ on:
   pull_request:
     paths:
       - 'scripts/run-corpus.mjs'
+      - 'scripts/measure-engine.mjs'
       - 'scripts/merge-scorecards.mjs'
       - 'scripts/publish-run.mjs'
       - '.github/workflows/detection-quality.yml'
@@ -90,6 +91,9 @@ jobs:
       sha: ${{ steps.meta.outputs.sha }}
       short: ${{ steps.meta.outputs.short }}
       version: ${{ steps.meta.outputs.version }}
+      cli_name: ${{ steps.meta.outputs.cli_name }}
+      cli_path: ${{ steps.meta.outputs.cli_path }}
+      engine_version: ${{ steps.meta.outputs.engine_version }}
       ref: ${{ steps.meta.outputs.ref }}
       corpora: ${{ steps.matrix.outputs.corpora }}
 
@@ -125,52 +129,29 @@ jobs:
 
       - name: Record what was measured
         id: meta
-        run: |
-          cd .cognium-dev
-          sha=$(git rev-parse HEAD)
-          short=$(git rev-parse --short HEAD)
-          # A dispatch can pin an old tag (2026-11-03 ran cognium-dev-v4.17.0).
-          # The version string is then honestly 4.17.0; the ref and SHA are what
-          # stop that from being read as a stale label on a main build.
-          ref="${{ inputs.cognium_dev_ref }}"
-          if [ -z "$ref" ]; then ref=main; fi
-          # Only the `cognium-dev vX.Y.Z` line. The first semver in the output
-          # is not the version: a warning above it would be recorded instead.
-          ver=$(node packages/cli/dist/cli.js --version | awk '/^cognium-dev v[0-9]+\.[0-9]+\.[0-9]+$/ { print substr($2, 2); exit }')
-          pkg=$(node -p "require('./packages/cli/package.json').version")
-          if [ -z "$ver" ]; then
-            echo "::error::cognium-dev --version did not print a 'cognium-dev vX.Y.Z' line"
-            node packages/cli/dist/cli.js --version || true
-            exit 1
-          fi
-          if [ "$ver" != "$pkg" ]; then
-            echo "::error::CLI reports v$ver but packages/cli/package.json is $pkg"
-            exit 1
-          fi
-          {
-            echo "sha=$sha"
-            echo "short=$short"
-            echo "version=$ver"
-            echo "ref=$ref"
-          } >> "$GITHUB_OUTPUT"
+        working-directory: .cognium-dev
+        env:
+          COGNIUM_DEV_REF: ${{ inputs.cognium_dev_ref || 'main' }}
+        run: node ../scripts/measure-engine.mjs --prepare >> "$GITHUB_OUTPUT"
 
-      # The matrix comes from the harness manifest, not a list copied into this
-      # file. A copy drifts the moment a corpus is added, and that drift looks
-      # like a corpus quietly no longer being measured.
+      # Derive the matrix from the harness manifest and use the verified CLI.
       - name: Derive corpus matrix
         id: matrix
-        run: echo "corpora=$(node scripts/run-corpus.mjs --cli .cognium-dev/packages/cli/dist/cli.js --list)" >> "$GITHUB_OUTPUT"
+        run: |
+          corpora=$(node scripts/run-corpus.mjs --list)
+          echo "corpora=$corpora" >> "$GITHUB_OUTPUT"
 
-      # Shared with every matrix job rather than rebuilt once per corpus.
+      # Preserve npm workspace symlinks and their targets across jobs.
+      - name: Archive built engine
+        run: tar -czf /tmp/cognium-dev-dist.tgz -C .cognium-dev package.json packages node_modules
+
       - name: Upload built engine
         uses: actions/upload-artifact@v4
         with:
           name: cognium-dev-dist
-          path: |
-            .cognium-dev/packages/*/dist/
-            .cognium-dev/node_modules/
+          path: /tmp/cognium-dev-dist.tgz
           retention-days: 1
-          include-hidden-files: true
+          if-no-files-found: error
 
   scan:
     name: ${{ matrix.corpus }}
@@ -200,7 +181,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: cognium-dev-dist
-          path: .cognium-dev
+          path: /tmp
+
+      - name: Restore built engine
+        run: |
+          mkdir -p .cognium-dev
+          tar -xzf /tmp/cognium-dev-dist.tgz -C .cognium-dev
+
+      - name: Verify restored engine
+        working-directory: .cognium-dev
+        run: node ../scripts/measure-engine.mjs
 
       - name: Scan and score
         env:
@@ -209,7 +199,7 @@ jobs:
           CORPUS_CACHE: /tmp/sast-benchmarks-corpora
         run: |
           node scripts/run-corpus.mjs \
-            --cli "$GITHUB_WORKSPACE/.cognium-dev/packages/cli/dist/cli.js" \
+            --cli "$GITHUB_WORKSPACE/.cognium-dev/${{ needs.build.outputs.cli_path }}" \
             --corpus "${{ matrix.corpus }}" \
             --out "results/run/${{ matrix.corpus }}"
 
@@ -268,6 +258,8 @@ jobs:
           node scripts/merge-scorecards.mjs \
             --in /tmp/scorecards \
             --version "${{ needs.build.outputs.version }}" \
+            --cli-name "${{ needs.build.outputs.cli_name }}" \
+            --engine-version "${{ needs.build.outputs.engine_version }}" \
             --sha "${{ needs.build.outputs.sha }}" \
             --ref "${{ needs.build.outputs.ref }}" \
             --out "results/${{ steps.date.outputs.day }}-detection-quality"
@@ -355,7 +347,7 @@ jobs:
       # github-script rather than the gh CLI: this job runs in a container that
       # has no gh binary, and a JS action runs on the node the runner mounts in.
       - name: File, update or resolve the defect
-        if: ${{ success() && steps.compare.outputs.regressed != '' }}
+        if: ${{ success() && github.event_name != 'pull_request' && steps.compare.outputs.regressed != '' }}
         uses: actions/github-script@v7
         with:
           # Defects belong where the fix lands. Without a cross-repo token the
@@ -432,7 +424,7 @@ jobs:
       # week, and Juliet alone is hundreds of cases. The count is cases the
       # scan did not detect that are not already in the baseline missed list.
       - name: Log undetected cases as defects
-        if: ${{ success() && steps.compare.outputs.undetected != '0' && steps.compare.outputs.undetected != '' }}
+        if: ${{ success() && github.event_name != 'pull_request' && steps.compare.outputs.undetected != '0' && steps.compare.outputs.undetected != '' }}
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.COGNIUM_DEV_ISSUES_TOKEN || github.token }}
@@ -524,7 +516,7 @@ jobs:
             printf '%s\n' \
               "# Detection-quality sweep — ${DAY} (nightly)" \
               "" \
-              "Nightly sweep. cognium-dev ${{ needs.build.outputs.version }}, ref \`${{ needs.build.outputs.ref }}\`, commit \`${{ needs.build.outputs.sha }}\`. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              "Nightly sweep. ${{ needs.build.outputs.cli_name }} ${{ needs.build.outputs.version }}, ref \`${{ needs.build.outputs.ref }}\`, commit \`${{ needs.build.outputs.sha }}\`. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
               "" \
               "This folder keeps \`run-summary.json\` and one scorecard per corpus, for cogniumhq/loops \`checks/measurements.py\`." \
               > "${SWEEP}/README.md"
