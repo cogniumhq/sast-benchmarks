@@ -597,9 +597,15 @@ function scan(dir) {
  * only findings carrying a CWE can match a case, so quality findings are
  * dropped rather than counted as false positives.
  */
-function normalize(report) {
+export function normalize(report) {
+  // Cognium 5 separates analysis status (files) from findings (results).
+  const currentSchema = report.schema === 'cognium-scan@1';
+  if (currentSchema && !Array.isArray(report.results)) {
+    throw new Error('cognium-scan@1 report is missing its results array');
+  }
+  const findingRows = currentSchema ? report.results : (report.files ?? report.results ?? []);
   const out = [];
-  for (const r of report.files ?? report.results ?? []) {
+  for (const r of findingRows) {
     for (const v of r.vulnerabilities || []) {
       if (!v.cwe) continue;
       out.push({ file: r.file, cwe: cweNum(v.cwe), line: Number(v.line) || null });
@@ -713,14 +719,16 @@ function scoreCorpus({ corpus, language, ext, repo, commit, archive, sha256, str
   if (entries.length === 0) return { corpus, language, error: 'no cases derived — ground truth missing or layout changed' };
   const started = Date.now();
   let report;
+  let findings;
   try {
     report = scan(dir);
+    findings = normalize(report);
   } catch (e) {
     return { corpus, language, error: String(e.message ?? e).slice(0, 400) };
   }
   const elapsedMs = Date.now() - started;
 
-  const flagged = indexFindings(normalize(report), { match, ext, repoRoot, dir });
+  const flagged = indexFindings(findings, { match, ext, repoRoot, dir });
   const scoredCases = tally(entries, flagged);
   const { tp, tn, fp, fn, detected, missed, spurious, categories } = scoredCases;
 
