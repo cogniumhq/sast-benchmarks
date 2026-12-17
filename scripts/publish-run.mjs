@@ -69,6 +69,10 @@ if (!runPath || !date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
 
 const summary = JSON.parse(fs.readFileSync(path.resolve(root, runPath), 'utf8'));
 const version = summary.tool?.version || 'unknown';
+const tool = summary.tool?.name || 'cognium-dev';
+const engineVersion = summary.tool?.engine_version;
+const cliPath = tool === 'cognium' ? 'node_modules/cognium/dist/bin.js' : 'packages/cli/dist/cli.js';
+const engineOption = engineVersion ? ` --cli-name ${tool} --engine-version ${engineVersion}` : '';
 const short = sha ? sha.slice(0, 7) : 'unknown';
 const errored = (summary.results || []).filter((r) => r.error);
 
@@ -205,7 +209,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const sweepReadme = errored.length
   ? `# Detection-quality sweep — ${date}\n\nScorecards for a run that did not publish \`results.json\`. Corpora that did not score: ${errored.map((r) => r.corpus).join(', ')}.\n`
-  : `# Detection-quality sweep — ${date}\n\nMachine output behind [\`../${date}/\`](../${date}/summary.md). cognium-dev ${version}${sha ? `, commit \`${short}\`` : ''}.\n\nThis folder keeps \`run-summary.json\` and one scorecard per corpus. \`scripts/validate-results.mjs\` validates \`results/${date}/results.json\`.\n\nRaw scan JSON, when the sweep uploaded it, is gzipped under \`raw/${date}/<corpus>.scan.json.gz\`.\n`;
+  : `# Detection-quality sweep — ${date}\n\nMachine output behind [\`../${date}/\`](../${date}/summary.md). ${tool} ${version}${sha ? `, commit \`${short}\`` : ''}.\n\nThis folder keeps \`run-summary.json\` and one scorecard per corpus. \`scripts/validate-results.mjs\` validates \`results/${date}/results.json\`.\n\nRaw scan JSON, when the sweep uploaded it, is gzipped under \`raw/${date}/<corpus>.scan.json.gz\`.\n`;
 fs.writeFileSync(path.join(sweepDir, 'README.md'), sweepReadme);
 
 if (errored.length) {
@@ -224,7 +228,7 @@ const doc = {
   run_at: summary.run_at,
   source_url: `https://github.com/cogniumhq/sast-benchmarks/tree/main/results/${date}`,
   benchmark: {
-    name: 'cognium-dev SAST Benchmarks — detection-quality sweep',
+    name: `${tool} SAST Benchmarks — detection-quality sweep`,
     source_url: 'https://cognium.dev/benchmark/',
     revision: 'scripts/run-corpus.mjs per corpus, merged by scripts/merge-scorecards.mjs',
   },
@@ -234,13 +238,14 @@ const doc = {
     source_url: 'https://github.com/cogniumhq/sast-benchmarks',
   },
   tool: {
-    name: 'cognium-dev',
-    package: 'cognium-dev',
+    name: tool,
+    package: tool,
     version,
+    ...(engineVersion ? { engine_version: engineVersion } : {}),
     source_url: 'https://github.com/cogniumhq/cognium-dev',
     release_commit: sha,
     configuration: `static analysis only; default taint config; no LLM. Juliet C#${excludedSummary ? ' and Juliet Java are' : ' is'} recall-only under that default config.`,
-    command: `node scripts/run-corpus.mjs --cli <cognium-dev ${short} packages/cli/dist/cli.js> --corpus <name> --out results/run/<name> && node scripts/merge-scorecards.mjs --version ${version} --out results/${date}-detection-quality && node scripts/publish-run.mjs --run results/${date}-detection-quality/run-summary.json --date ${date} --sha ${sha}`,
+    command: `node scripts/run-corpus.mjs --cli .cognium-dev/${cliPath} --corpus <name> --out results/run/<name> && node scripts/merge-scorecards.mjs --in results/run --version ${version}${engineOption} --sha ${sha} --out results/${date}-detection-quality && node scripts/publish-run.mjs --run results/${date}-detection-quality/run-summary.json --date ${date} --sha ${sha}`,
     runtime: 'GitHub Actions, node:22-bookworm',
   },
   summary: {
@@ -278,7 +283,7 @@ const csv = [
   ...rows.map((r) => [
     date,
     `https://github.com/cogniumhq/sast-benchmarks/tree/main/results/${date}`,
-    'cognium-dev',
+    tool,
     version,
     'static-analysis',
     'false',
@@ -298,13 +303,14 @@ function mdTable(headers, body) {
 }
 const dash = (v) => (v == null ? 'n/a' : String(v));
 const summaryMd = [
-  `# cognium-dev SAST Benchmark Results: ${date}`,
+  `# ${tool} SAST Benchmark Results: ${date}`,
   '',
-  `Detection-quality sweep on cognium-dev ${version}${sha ? ` (commit \`${short}\`)` : ''}. ${rows.length} corpora, ${doc.summary.total_cases} cases${excludedSummary ? ` plus ${excludedSummary.total_cases} recall-only ${excludedSummary.corpora.join(', ')} cases reported separately` : ''}. Static analysis only, default taint configuration, no LLM.`,
+  `Detection-quality sweep on ${tool} ${version}${sha ? ` (commit \`${short}\`)` : ''}. ${rows.length} corpora, ${doc.summary.total_cases} cases${excludedSummary ? ` plus ${excludedSummary.total_cases} recall-only ${excludedSummary.corpora.join(', ')} cases reported separately` : ''}. Static analysis only, default taint configuration, no LLM.`,
   '',
   '## Scope',
   '',
-  `- Tool: cognium-dev ${version}`,
+  `- Tool: ${tool} ${version}`,
+  engineVersion ? `- Engine: circle-ir ${engineVersion}` : null,
   sha ? `- Engine commit: \`${sha}\`` : null,
   '- Mode: static analysis, default taint configuration, no LLM',
   `- Command: \`node scripts/publish-run.mjs --run results/${date}-detection-quality/run-summary.json --date ${date}\``,
@@ -361,7 +367,7 @@ if (scanRoot) {
 }
 if (!fs.existsSync(path.join(rawDir, 'README.md'))) {
   fs.writeFileSync(path.join(rawDir, 'README.md'), gzipped
-    ? `# Raw scans — ${date}\n\nGzipped cognium-dev scan JSON from the detection-quality sweep. One \`<corpus>.scan.json.gz\` per corpus.\n`
+    ? `# Raw scans — ${date}\n\nGzipped ${tool} scan JSON from the detection-quality sweep. One \`<corpus>.scan.json.gz\` per corpus.\n`
     : `# Raw scans — ${date}\n\nNo scan JSON was attached to this run. Scorecards are in \`results/${date}-detection-quality/\`.\n`);
 }
 
@@ -375,7 +381,7 @@ if (args.get('index') === 'true') {
   const start = '<!-- automated-sweeps:start -->';
   const end = '<!-- automated-sweeps:end -->';
   if (!index.includes(start) || !index.includes(end)) fail(`results/README.md is missing ${start} / ${end}`);
-  const bullet = `- \`${date}\`: cognium-dev ${version} (\`${short}\`) detection-quality sweep, ${rows.length} corpora, ${doc.summary.total_cases} cases, TPR ${doc.summary.overall_tpr} / FPR ${doc.summary.overall_fpr}${excludedSummary ? ` (${excludedSummary.corpora.join(', ')} separate: ${excludedSummary.total_cases} cases, TPR ${excludedSummary.tpr})` : ''}. Scorecards in \`${date}-detection-quality/\`.`;
+  const bullet = `- \`${date}\`: ${tool} ${version} (\`${short}\`) detection-quality sweep, ${rows.length} corpora, ${doc.summary.total_cases} cases, TPR ${doc.summary.overall_tpr} / FPR ${doc.summary.overall_fpr}${excludedSummary ? ` (${excludedSummary.corpora.join(', ')} separate: ${excludedSummary.total_cases} cases, TPR ${excludedSummary.tpr})` : ''}. Scorecards in \`${date}-detection-quality/\`.`;
   const block = index.slice(index.indexOf(start) + start.length, index.indexOf(end));
   const lines = block.split('\n').filter((l) => l.startsWith('- `') && !l.startsWith(`- \`${date}\``));
   lines.push(bullet);

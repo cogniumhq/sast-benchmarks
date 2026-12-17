@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { caseEntries, enclosingFunction, indexFindings, isTransientFetchError, pythonFunctionRanges, tally, toolVersion, withRetry } from './run-corpus.mjs';
+import { caseEntries, enclosingFunction, indexFindings, isTransientFetchError, normalize, pythonFunctionRanges, tally, toolVersion, withRetry } from './run-corpus.mjs';
 
 const py = [
   'def register(request):',
@@ -75,6 +75,21 @@ test('the engine version is the cognium-dev line, not an earlier semver', () => 
   ].join('\n');
   assert.equal(toolVersion(text), '4.19.0');
   assert.equal(toolVersion('v4.17.0\n'), null);
+  assert.equal(toolVersion('cognium 5.1.2\ncircle-ir 4.27.0\n'), '5.1.2');
+});
+
+test('Cognium 5 findings are scored from results alongside the file status ledger', () => {
+  const result = { file: '/src/example.ts', vulnerabilities: [{ cwe: 'CWE-89', line: 3 }] };
+  const report = {
+    schema: 'cognium-scan@1',
+    files: [{ path: '/src/example.ts', status: 'analyzed' }],
+    results: [result],
+  };
+  const findings = [{ file: '/src/example.ts', cwe: 89, line: 3 }];
+  assert.deepEqual(normalize(report), findings);
+  assert.deepEqual(normalize({ files: [result] }), findings);
+  assert.deepEqual(normalize({ ...report, results: [] }), []);
+  assert.throws(() => normalize({ ...report, results: undefined }), /missing its results array/);
 });
 
 test('a DNS failure is retried and a bad pin is not', () => {
