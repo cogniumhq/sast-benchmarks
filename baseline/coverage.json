@@ -2819,6 +2819,8 @@
       "introduction/views.py:cmd_lab",
       "introduction/views.py:cmd_lab2",
       "introduction/views.py:injection_sql_lab",
+      "introduction/views.py:insec_des_lab",
+      "introduction/views.py:sql_lab",
       "introduction/views.py:ssrf_lab",
       "introduction/views.py:ssrf_lab2"
     ],
