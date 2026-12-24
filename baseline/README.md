@@ -12,15 +12,30 @@ thing that decides pass or fail.
 
 | | |
 |---|---|
-| Established | 2026-09-21 |
-| Engine | cognium-dev 4.9.20 |
-| Scope | 7 vendored corpora, 210 cases |
-| Overall | TPR 81.7%, FPR 7.4% |
+| Established | 2026-12-24 |
+| Engine | cognium 5.2.0, circle-ir 4.30.1 |
+| Scope | 17 corpora: 7 vendored synthetic, 10 fetched and pinned by `dataset_revision` |
+| Overall | TPR 63.0%, FPR 0.3% (4,069 cases; Juliet Java's 40,547 recall-only cases are excluded from overall, TPR 3.2%) |
 
-Verified by running twice on different hosts against cognium-dev 4.9.20 and
-4.9.21: byte-identical scorecards. That is why the TPR policy is
-zero-tolerance — these corpora carry no measurement noise, so an epsilon would
-only hide small real regressions.
+Promoted from the 2026-12-24 nightly. The 2026-12-23 nightly, a separate CI
+run on engine 4.29.0, produced identical detected, missed and spurious case
+lists on all 17 corpora, and the 12-18 and 12-19 nightlies on 4.27.0 the same
+counts, so the zero-tolerance policy below still holds for the fetched
+corpora.
+
+Before this, the baseline held only the 7 vendored corpora (2026-09-21,
+cognium-dev 4.9.20, 210 cases, TPR 81.7%, FPR 7.4%). The 10 fetched corpora
+had no row, so every one of their misses was filed again each night
+(cognium-dev#1704). Their misses are now the recorded gap, and the nightly
+files only new ones.
+
+Juliet Java's `missed_cases` include files the scan never reads because of the
+CLI's source-size limit (cognium-dev#1320). They are recorded as misses, not
+scanned and missed. When that limit is fixed they show as a TPR gain, and the
+baseline should be promoted again.
+
+`detected_cases` is left out of this file. `coverage.json` records detections,
+and nothing reads them from here.
 
 ## Updating it
 
