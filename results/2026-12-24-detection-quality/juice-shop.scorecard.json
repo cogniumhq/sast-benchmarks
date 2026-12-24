@@ -12,7 +12,7 @@
   "fpr": "0.0%",
   "score": "70.0%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 8436,
+  "elapsed_ms": 1115,
   "categories": [
     {
       "category": "codeinj",
