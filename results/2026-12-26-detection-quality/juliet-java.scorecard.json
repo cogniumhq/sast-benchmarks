@@ -14,7 +14,7 @@
   "fpr": "0.0%",
   "score": "3.2%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 88531,
+  "elapsed_ms": 36498,
   "categories": [
     {
       "category": "CWE111_Unsafe_JNI",

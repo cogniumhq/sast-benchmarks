@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-26T03:02:26.418Z",
+  "run_at": "2026-12-26T09:35:01.919Z",
   "tool": {
     "name": "cognium",
     "version": "5.2.0",
     "engine_version": "4.31.0",
-    "sha": "f2b1a745b91d422b5e96ade30cb737aaec8bd002",
-    "ref": "circle-ir-v4.31.0"
+    "sha": "e57571a5b096d3142742911ab042191c70b51302",
+    "ref": "main"
   },
   "scope": "per-corpus jobs merged into one summary",
   "summary": {
@@ -27,7 +27,7 @@
       "false_negatives": 39251,
       "tpr": "3.2%"
     },
-    "total_elapsed_ms": 294096
+    "total_elapsed_ms": 111657
   },
   "results": [
     {
@@ -43,7 +43,7 @@
       "fpr": "0.0%",
       "score": "81.8%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 2845,
+      "elapsed_ms": 892,
       "categories": [
         {
           "category": "cmdi",
@@ -128,7 +128,7 @@
       "fpr": "0.0%",
       "score": "100.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 3260,
+      "elapsed_ms": 791,
       "categories": [
         {
           "category": "cmdi",
@@ -241,7 +241,7 @@
       "fpr": "0.0%",
       "score": "66.7%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 3616,
+      "elapsed_ms": 757,
       "categories": [
         {
           "category": "cmdi",
@@ -331,7 +331,7 @@
       "fpr": "0.0%",
       "score": "33.3%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 7571,
+      "elapsed_ms": 803,
       "categories": [
         {
           "category": "cmdi",
@@ -381,7 +381,7 @@
       "fpr": "0.0%",
       "score": "84.2%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 3391,
+      "elapsed_ms": 728,
       "categories": [
         {
           "category": "cmdi",
@@ -463,7 +463,7 @@
       "fpr": "0.0%",
       "score": "63.2%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 3634,
+      "elapsed_ms": 799,
       "categories": [
         {
           "category": "css_injection",
@@ -586,7 +586,7 @@
       "fpr": "0.0%",
       "score": "50.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 5230,
+      "elapsed_ms": 3195,
       "categories": [
         {
           "category": "codeinj",
@@ -678,7 +678,7 @@
       "fpr": "0.0%",
       "score": "2.3%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 65291,
+      "elapsed_ms": 46359,
       "categories": [
         {
           "category": "CWE113_HTTP_Response_Splitting",
@@ -2422,7 +2422,7 @@
       "fpr": "0.0%",
       "score": "3.2%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 88531,
+      "elapsed_ms": 36498,
       "categories": [
         {
           "category": "CWE111_Unsafe_JNI",
@@ -43889,7 +43889,7 @@
       "fpr": "0.0%",
       "score": "40.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 7163,
+      "elapsed_ms": 993,
       "categories": [
         {
           "category": "codeinj",
@@ -43949,7 +43949,7 @@
       "fpr": "0.0%",
       "score": "100.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 4405,
+      "elapsed_ms": 865,
       "categories": [
         {
           "category": "cmdi",
@@ -44044,7 +44044,7 @@
       "fpr": "0.2%",
       "score": "96.9%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 51317,
+      "elapsed_ms": 9411,
       "categories": [
         {
           "category": "cmdi",
@@ -45575,7 +45575,7 @@
       "fpr": "0.0%",
       "score": "60.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 9105,
+      "elapsed_ms": 1457,
       "categories": [
         {
           "category": "cmdi",
@@ -45693,7 +45693,7 @@
       "fpr": "7.7%",
       "score": "81.5%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 3377,
+      "elapsed_ms": 919,
       "categories": [
         {
           "category": "cmdi",
@@ -45820,7 +45820,7 @@
       "fpr": "10.0%",
       "score": "78.4%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 6772,
+      "elapsed_ms": 2074,
       "categories": [
         {
           "category": "aliasing",
@@ -46054,7 +46054,7 @@
       "fpr": "0.0%",
       "score": "66.7%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 9177,
+      "elapsed_ms": 3663,
       "categories": [
         {
           "category": "cmdi",
@@ -46116,7 +46116,7 @@
       "fpr": "0.0%",
       "score": "76.2%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 19411,
+      "elapsed_ms": 1453,
       "categories": [
         {
           "category": "deserialization",

@@ -1,7 +1,5 @@
-# Detection-quality sweep — 2026-12-26
+# Detection-quality sweep — 2026-12-26 (nightly)
 
-Machine output behind [`../2026-12-26/`](../2026-12-26/summary.md). cognium 5.2.0, commit `f2b1a74`.
+Nightly sweep. cognium 5.2.0, ref `main`, commit `e57571a5b096d3142742911ab042191c70b51302`. Run: https://github.com/cogniumhq/sast-benchmarks/actions/runs/51927663165
 
-This folder keeps `run-summary.json` and one scorecard per corpus. `scripts/validate-results.mjs` validates `results/2026-12-26/results.json`.
-
-Raw scan JSON, when the sweep uploaded it, is gzipped under `raw/2026-12-26/<corpus>.scan.json.gz`.
+This folder keeps `run-summary.json` and one scorecard per corpus, for cogniumhq/loops `checks/measurements.py`.
