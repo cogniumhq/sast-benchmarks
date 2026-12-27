@@ -68,19 +68,23 @@
       "ssrf_newrequest_tainted",
       "ssrf_post_form_url",
       "xss_fprintf_tainted",
-      "xss_write_direct"
+      "xss_write_direct",
+      "xss_writestring_form"
     ],
     "html-js-synthetic": [
+      "xss_anchor_href",
       "xss_css_style_attribute",
       "xss_docwrite_referrer",
       "xss_docwrite_url_param",
       "xss_eval_url_param",
       "xss_event_onclick",
+      "xss_event_onerror_img",
       "xss_function_constructor",
       "xss_innerhtml_hash",
       "xss_innerhtml_url_param",
       "xss_jquery_html",
       "xss_jquery_selector",
+      "xss_postmessage_no_origin",
       "xss_settimeout_string",
       "xss_template_literal"
     ],
