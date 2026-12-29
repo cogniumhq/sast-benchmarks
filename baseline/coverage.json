@@ -95,6 +95,7 @@
       "routes/redirect.ts",
       "routes/search.ts",
       "routes/trackOrder.ts",
+      "routes/updateProductReviews.ts",
       "routes/userProfile.ts"
     ],
     "juliet-csharp": [
