@@ -2827,7 +2827,8 @@
       "introduction/views.py:insec_des_lab",
       "introduction/views.py:sql_lab",
       "introduction/views.py:ssrf_lab",
-      "introduction/views.py:ssrf_lab2"
+      "introduction/views.py:ssrf_lab2",
+      "introduction/views.py:xss_lab"
     ],
     "rust-synthetic": [
       "cmdi_actix_query_to_command",
