@@ -1,16 +1,16 @@
 # cognium SAST Benchmark Results: 2027-01-01
 
-Detection-quality sweep on cognium 5.3.2 (commit `5982fa6`). 17 corpora, 4069 cases plus 40547 recall-only juliet-java cases reported separately. Static analysis only, default taint configuration, no LLM.
+Detection-quality sweep on cognium 5.3.2 (commit `032b2c6`). 17 corpora, 4069 cases plus 40547 recall-only juliet-java cases reported separately. Static analysis only, default taint configuration, no LLM.
 
 ## Scope
 
 - Tool: cognium 5.3.2
 - Engine: circle-ir 4.35.0
-- Engine commit: `5982fa66e20382d9c0ec0883f5bbce56344cd594`
+- Engine commit: `032b2c67d2057ff7ec876206d023dca8e0f10fca`
 - Mode: static analysis, default taint configuration, no LLM
 - Command: `node scripts/publish-run.mjs --run results/2027-01-01-detection-quality/run-summary.json --date 2027-01-01`
 - Runtime: GitHub Actions, node:22-bookworm
-- Run: `2027-01-01T02:53:02.800Z`
+- Run: `2027-01-01T12:37:22.891Z`
 - Scorecards: `results/2027-01-01-detection-quality/`
 - Raw scan JSON (gzip): `raw/2027-01-01/`
 
@@ -22,24 +22,24 @@ A case is flagged when a finding lands in its file with exactly the expected CWE
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Java | OWASP Benchmark | 2740 | 1375 | 1322 | 3 | 40 | 97.2% | 0.2% | 96.9% |
 | Java | SecuriBench Micro | 122 | 99 | 9 | 1 | 13 | 88.4% | 10.0% | 78.4% |
-| Java | WebGoat | 29 | 16 | 8 | 0 | 5 | 76.2% | 0.0% | 76.2% |
+| Java | WebGoat | 29 | 15 | 8 | 0 | 6 | 71.4% | 0.0% | 71.4% |
 | Java | DVJA | 7 | 1 | 4 | 0 | 2 | 33.3% | 0.0% | 33.3% |
 | Node.js / TypeScript | NodeGoat | 14 | 2 | 9 | 0 | 3 | 40.0% | 0.0% | 40.0% |
 | Node.js / TypeScript | Juice Shop | 14 | 8 | 4 | 0 | 2 | 80.0% | 0.0% | 80.0% |
 | Node.js / TypeScript | NodeJS Synthetic | 25 | 16 | 9 | 0 | 0 | 100.0% | 0.0% | 100.0% |
-| Python | PyGoat | 26 | 9 | 11 | 0 | 6 | 60.0% | 0.0% | 60.0% |
-| Rust | Rust Synthetic | 50 | 33 | 12 | 1 | 4 | 89.2% | 7.7% | 81.5% |
-| Rust | CWE-Bench-Rust | 30 | 12 | 12 | 0 | 6 | 66.7% | 0.0% | 66.7% |
+| Python | PyGoat | 26 | 10 | 11 | 0 | 5 | 66.7% | 0.0% | 66.7% |
+| Rust | Rust Synthetic | 50 | 32 | 12 | 1 | 5 | 86.5% | 7.7% | 78.8% |
+| Rust | CWE-Bench-Rust | 30 | 11 | 12 | 0 | 7 | 61.1% | 0.0% | 61.1% |
 | Bash | Bash Synthetic | 31 | 18 | 9 | 0 | 4 | 81.8% | 0.0% | 81.8% |
 | HTML/JS | HTML/JS Synthetic | 30 | 15 | 11 | 0 | 4 | 78.9% | 0.0% | 78.9% |
 | Go | Go Synthetic | 29 | 18 | 10 | 0 | 1 | 94.7% | 0.0% | 94.7% |
 | Go | Vulnerability-goapp | 13 | 4 | 7 | 0 | 2 | 66.7% | 0.0% | 66.7% |
 | C#/.NET | C# Synthetic | 15 | 11 | 4 | 0 | 0 | 100.0% | 0.0% | 100.0% |
 | C#/.NET | Juliet C# (NIST, default config) | 894 | 21 | n/a | n/a | 873 | 2.3% | n/a | 2.3% |
-| Java | Juliet Java (NIST, default config) | 40547 | 1260 | n/a | n/a | 39287 | 3.1% | n/a | 3.1% |
+| Java | Juliet Java (NIST, default config) | 40547 | 1194 | n/a | n/a | 39353 | 2.9% | n/a | 2.9% |
 
-Together (excluding juliet-java): TP 1658, FN 965, FP 5, TN 1441 (TPR 63.2%, FPR 0.3%).
-Not in that total, recall only: juliet-java, 40547 cases, TP 1260, FN 39287 (TPR 3.1%).
+Together (excluding juliet-java): TP 1656, FN 967, FP 5, TN 1441 (TPR 63.1%, FPR 0.3%).
+Not in that total, recall only: juliet-java, 40547 cases, TP 1194, FN 39353 (TPR 2.9%).
 
 ## Language summary
 

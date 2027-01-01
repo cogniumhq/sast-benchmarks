@@ -51,7 +51,7 @@ Static-analysis snapshots (mirrored by `https://cognium.dev/benchmark`):
 - `2026-12-17`: cognium 5.0.0 (`52f98fd`) detection-quality sweep, 17 corpora, 4069 cases, TPR 62.9% / FPR 4.7% (juliet-java separate: 40547 cases, TPR 3.1%). Scorecards in `2026-12-17-detection-quality/`.
 - `2026-12-24`: cognium 5.2.0 (`56c5023`) detection-quality sweep, 17 corpora, 4069 cases, TPR 63.0% / FPR 0.3% (juliet-java separate: 40547 cases, TPR 3.2%). Scorecards in `2026-12-24-detection-quality/`.
 - `2026-12-26`: cognium 5.2.0 (`f2b1a74`) detection-quality sweep, 17 corpora, 4069 cases, TPR 62.9% / FPR 0.3% (juliet-java separate: 40547 cases, TPR 3.2%). Scorecards in `2026-12-26-detection-quality/`.
-- `2027-01-01`: cognium 5.3.2 (`5982fa6`) detection-quality sweep, 17 corpora, 4069 cases, TPR 63.2% / FPR 0.3% (juliet-java separate: 40547 cases, TPR 3.1%). Scorecards in `2027-01-01-detection-quality/`.
+- `2027-01-01`: cognium 5.3.2 (`032b2c6`) detection-quality sweep, 17 corpora, 4069 cases, TPR 63.1% / FPR 0.3% (juliet-java separate: 40547 cases, TPR 2.9%). Scorecards in `2027-01-01-detection-quality/`.
 <!-- automated-sweeps:end -->
 
 The block above is rewritten by `scripts/publish-run.mjs` on the monthly run

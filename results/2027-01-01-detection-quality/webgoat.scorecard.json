@@ -12,7 +12,7 @@
   "fpr": "0.0%",
   "score": "71.4%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 1493,
+  "elapsed_ms": 1824,
   "categories": [
     {
       "category": "deserialization",

@@ -11,7 +11,7 @@
   "fpr": "0.0%",
   "score": "94.7%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 769,
+  "elapsed_ms": 1459,
   "categories": [
     {
       "category": "cmdi",

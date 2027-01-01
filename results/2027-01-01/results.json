@@ -1,6 +1,6 @@
 {
   "published_at": "2027-01-01",
-  "run_at": "2027-01-01T02:53:02.800Z",
+  "run_at": "2027-01-01T12:37:22.891Z",
   "source_url": "https://github.com/cogniumhq/sast-benchmarks/tree/main/results/2027-01-01",
   "benchmark": {
     "name": "cognium SAST Benchmarks — detection-quality sweep",
@@ -18,31 +18,31 @@
     "version": "5.3.2",
     "engine_version": "4.35.0",
     "source_url": "https://github.com/cogniumhq/cognium-dev",
-    "release_commit": "5982fa66e20382d9c0ec0883f5bbce56344cd594",
+    "release_commit": "032b2c67d2057ff7ec876206d023dca8e0f10fca",
     "configuration": "static analysis only; default taint config; no LLM. Juliet C# and Juliet Java are recall-only under that default config.",
-    "command": "node scripts/run-corpus.mjs --cli .cognium-dev/node_modules/cognium/dist/bin.js --corpus <name> --out results/run/<name> && node scripts/merge-scorecards.mjs --in results/run --version 5.3.2 --cli-name cognium --engine-version 4.35.0 --sha 5982fa66e20382d9c0ec0883f5bbce56344cd594 --out results/2027-01-01-detection-quality && node scripts/publish-run.mjs --run results/2027-01-01-detection-quality/run-summary.json --date 2027-01-01 --sha 5982fa66e20382d9c0ec0883f5bbce56344cd594",
+    "command": "node scripts/run-corpus.mjs --cli .cognium-dev/node_modules/cognium/dist/bin.js --corpus <name> --out results/run/<name> && node scripts/merge-scorecards.mjs --in results/run --version 5.3.2 --cli-name cognium --engine-version 4.35.0 --sha 032b2c67d2057ff7ec876206d023dca8e0f10fca --out results/2027-01-01-detection-quality && node scripts/publish-run.mjs --run results/2027-01-01-detection-quality/run-summary.json --date 2027-01-01 --sha 032b2c67d2057ff7ec876206d023dca8e0f10fca",
     "runtime": "GitHub Actions, node:22-bookworm"
   },
   "summary": {
     "total_cases": 4069,
-    "true_positives": 1658,
+    "true_positives": 1656,
     "true_negatives_known": 1441,
     "false_positives": 5,
-    "false_negatives": 965,
+    "false_negatives": 967,
     "total_benchmarks": 17,
     "perfect_benchmarks": 2,
     "benchmarks_at_or_above_90_percent": 4,
     "languages": 8,
-    "overall_tpr": "63.2%",
+    "overall_tpr": "63.1%",
     "overall_fpr": "0.3%",
     "excluded_from_overall": {
       "corpora": [
         "juliet-java"
       ],
       "total_cases": 40547,
-      "true_positives": 1260,
-      "false_negatives": 39287,
-      "tpr": "3.1%"
+      "true_positives": 1194,
+      "false_negatives": 39353,
+      "tpr": "2.9%"
     }
   },
   "results": [
@@ -269,13 +269,13 @@
       "benchmark": "WebGoat",
       "corpus": "webgoat",
       "tests": 29,
-      "tp": 16,
+      "tp": 15,
       "tn": 8,
       "fp": 0,
-      "fn": 5,
-      "tpr": "76.2%",
+      "fn": 6,
+      "tpr": "71.4%",
       "fpr": "0.0%",
-      "score": "76.2%",
+      "score": "71.4%",
       "score_rule": "tpr - fpr",
       "categories": [
         {
@@ -297,10 +297,10 @@
         {
           "category": "sqli",
           "cwe": "CWE-89",
-          "tp": 12,
+          "tp": 11,
           "tn": 5,
           "fp": 0,
-          "fn": 1
+          "fn": 2
         },
         {
           "category": "ssrf",
@@ -561,13 +561,13 @@
       "benchmark": "PyGoat",
       "corpus": "pygoat",
       "tests": 26,
-      "tp": 9,
+      "tp": 10,
       "tn": 11,
       "fp": 0,
-      "fn": 6,
-      "tpr": "60.0%",
+      "fn": 5,
+      "tpr": "66.7%",
       "fpr": "0.0%",
-      "score": "60.0%",
+      "score": "66.7%",
       "score_rule": "tpr - fpr",
       "categories": [
         {
@@ -637,10 +637,10 @@
         {
           "category": "xss",
           "cwe": "CWE-79",
-          "tp": 0,
+          "tp": 1,
           "tn": 0,
           "fp": 0,
-          "fn": 3
+          "fn": 2
         },
         {
           "category": "xxe",
@@ -658,13 +658,13 @@
       "benchmark": "Rust Synthetic",
       "corpus": "rust-synthetic",
       "tests": 50,
-      "tp": 33,
+      "tp": 32,
       "tn": 12,
       "fp": 1,
-      "fn": 4,
-      "tpr": "89.2%",
+      "fn": 5,
+      "tpr": "86.5%",
       "fpr": "7.7%",
-      "score": "81.5%",
+      "score": "78.8%",
       "score_rule": "tpr - fpr",
       "categories": [
         {
@@ -678,10 +678,10 @@
         {
           "category": "deser",
           "cwe": "CWE-502",
-          "tp": 4,
+          "tp": 3,
           "tn": 1,
           "fp": 0,
-          "fn": 2
+          "fn": 3
         },
         {
           "category": "log_injection",
@@ -738,13 +738,13 @@
       "benchmark": "CWE-Bench-Rust",
       "corpus": "cwe-bench-rust",
       "tests": 30,
-      "tp": 12,
+      "tp": 11,
       "tn": 12,
       "fp": 0,
-      "fn": 6,
-      "tpr": "66.7%",
+      "fn": 7,
+      "tpr": "61.1%",
       "fpr": "0.0%",
-      "score": "66.7%",
+      "score": "61.1%",
       "score_rule": "tpr - fpr",
       "categories": [
         {
@@ -758,10 +758,10 @@
         {
           "category": "deser",
           "cwe": "CWE-502",
-          "tp": 2,
+          "tp": 1,
           "tn": 2,
           "fp": 0,
-          "fn": 1
+          "fn": 2
         },
         {
           "category": "pathtraver",
@@ -1997,13 +1997,13 @@
       "benchmark": "Juliet Java (NIST, default config)",
       "corpus": "juliet-java",
       "tests": 40547,
-      "tp": 1260,
+      "tp": 1194,
       "tn": null,
       "fp": null,
-      "fn": 39287,
-      "tpr": "3.1%",
+      "fn": 39353,
+      "tpr": "2.9%",
       "fpr": null,
-      "score": "3.1%",
+      "score": "2.9%",
       "score_rule": "recall only; default taint config; every scored file is a positive",
       "categories": [
         {
@@ -2017,10 +2017,10 @@
         {
           "category": "CWE113_HTTP_Response_Splitting",
           "cwe": "CWE-113",
-          "tp": 1260,
+          "tp": 1194,
           "tn": 0,
           "fp": 0,
-          "fn": 936
+          "fn": 1002
         },
         {
           "category": "CWE114_Process_Control",
