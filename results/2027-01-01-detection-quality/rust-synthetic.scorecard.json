@@ -3,15 +3,15 @@
   "language": "Rust",
   "benchmark": "rust-synthetic",
   "tests": 50,
-  "tp": 33,
+  "tp": 32,
   "tn": 12,
   "fp": 1,
-  "fn": 4,
-  "tpr": "89.2%",
+  "fn": 5,
+  "tpr": "86.5%",
   "fpr": "7.7%",
-  "score": "81.5%",
+  "score": "78.8%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 798,
+  "elapsed_ms": 793,
   "categories": [
     {
       "category": "cmdi",
@@ -24,10 +24,10 @@
     {
       "category": "deser",
       "cwe": "CWE-502",
-      "tp": 4,
+      "tp": 3,
       "tn": 1,
       "fp": 0,
-      "fn": 2
+      "fn": 3
     },
     {
       "category": "log_injection",
@@ -85,7 +85,6 @@
     "cmdi_spawn_shell",
     "cmdi_tokio_process",
     "deser_ron_file",
-    "deser_serde_json_untrusted",
     "deser_toml_untrusted",
     "deser_yaml_network",
     "log_injection_basic",
@@ -117,7 +116,8 @@
     "cmdi_axum_body_to_command",
     "cmdi_stdin_to_command",
     "deser_bincode_network",
-    "deser_msgpack_network"
+    "deser_msgpack_network",
+    "deser_serde_json_untrusted"
   ],
   "spurious_cases": [
     "open_redirect_safe_relative"

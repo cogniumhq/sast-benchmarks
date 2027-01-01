@@ -11,7 +11,7 @@
   "fpr": "0.0%",
   "score": "78.9%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 769,
+  "elapsed_ms": 809,
   "categories": [
     {
       "category": "css_injection",
