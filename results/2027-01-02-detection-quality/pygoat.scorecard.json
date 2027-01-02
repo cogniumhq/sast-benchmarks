@@ -4,15 +4,15 @@
   "benchmark": "pygoat",
   "dataset_revision": "19d17cc8874861142b330636d068bbde54e86b85",
   "tests": 26,
-  "tp": 9,
+  "tp": 10,
   "tn": 11,
   "fp": 0,
-  "fn": 6,
-  "tpr": "60.0%",
+  "fn": 5,
+  "tpr": "66.7%",
   "fpr": "0.0%",
-  "score": "60.0%",
+  "score": "66.7%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 1604,
+  "elapsed_ms": 1552,
   "categories": [
     {
       "category": "cmdi",
@@ -81,10 +81,10 @@
     {
       "category": "xss",
       "cwe": "CWE-79",
-      "tp": 0,
+      "tp": 1,
       "tn": 0,
       "fp": 0,
-      "fn": 3
+      "fn": 2
     },
     {
       "category": "xxe",
@@ -104,12 +104,12 @@
     "introduction/views.py:insec_des_lab",
     "introduction/views.py:sql_lab",
     "introduction/views.py:ssrf_lab",
-    "introduction/views.py:ssrf_lab2"
+    "introduction/views.py:ssrf_lab2",
+    "introduction/views.py:xss_lab"
   ],
   "missed_cases": [
     "introduction/views.py:crypto_failure_lab",
     "introduction/views.py:ssti_lab",
-    "introduction/views.py:xss_lab",
     "introduction/views.py:xss_lab2",
     "introduction/views.py:xss_lab3",
     "introduction/views.py:xxe_parse"

@@ -1,33 +1,33 @@
 {
-  "run_at": "2027-01-02T02:38:00.623Z",
+  "run_at": "2027-01-02T09:59:42.580Z",
   "tool": {
     "name": "cognium",
     "version": "5.3.2",
     "engine_version": "4.35.0",
-    "sha": "5982fa66e20382d9c0ec0883f5bbce56344cd594",
-    "ref": "cognium-dev-v4.35.0"
+    "sha": "399b7a4434fe8d74ac81b7eb3e37d93664a665c5",
+    "ref": "main"
   },
   "scope": "per-corpus jobs merged into one summary",
   "summary": {
     "total_cases": 4069,
-    "true_positives": 1658,
+    "true_positives": 1656,
     "true_negatives_known": 1441,
     "false_positives": 5,
-    "false_negatives": 965,
+    "false_negatives": 967,
     "total_benchmarks": 17,
     "errored_benchmarks": 0,
-    "overall_tpr": "63.2%",
+    "overall_tpr": "63.1%",
     "overall_fpr": "0.3%",
     "excluded_from_overall": {
       "corpora": [
         "juliet-java"
       ],
       "total_cases": 40547,
-      "true_positives": 1260,
-      "false_negatives": 39287,
-      "tpr": "3.1%"
+      "true_positives": 1194,
+      "false_negatives": 39353,
+      "tpr": "2.9%"
     },
-    "total_elapsed_ms": 67247
+    "total_elapsed_ms": 51502
   },
   "results": [
     {
@@ -43,7 +43,7 @@
       "fpr": "0.0%",
       "score": "81.8%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 939,
+      "elapsed_ms": 821,
       "categories": [
         {
           "category": "cmdi",
@@ -128,7 +128,7 @@
       "fpr": "0.0%",
       "score": "100.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 767,
+      "elapsed_ms": 725,
       "categories": [
         {
           "category": "cmdi",
@@ -233,15 +233,15 @@
       "language": "Rust",
       "benchmark": "cwe-bench-rust",
       "tests": 30,
-      "tp": 12,
+      "tp": 11,
       "tn": 12,
       "fp": 0,
-      "fn": 6,
-      "tpr": "66.7%",
+      "fn": 7,
+      "tpr": "61.1%",
       "fpr": "0.0%",
-      "score": "66.7%",
+      "score": "61.1%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 748,
+      "elapsed_ms": 828,
       "categories": [
         {
           "category": "cmdi",
@@ -254,10 +254,10 @@
         {
           "category": "deser",
           "cwe": "CWE-502",
-          "tp": 2,
+          "tp": 1,
           "tn": 2,
           "fp": 0,
-          "fn": 1
+          "fn": 2
         },
         {
           "category": "pathtraver",
@@ -300,7 +300,6 @@
         "RustTest00008",
         "RustTest00011",
         "RustTest00015",
-        "RustTest00016",
         "RustTest00019",
         "RustTest00021",
         "RustTest00026",
@@ -309,6 +308,7 @@
       "missed_cases": [
         "RustTest00010",
         "RustTest00013",
+        "RustTest00016",
         "RustTest00018",
         "RustTest00023",
         "RustTest00025",
@@ -331,7 +331,7 @@
       "fpr": "0.0%",
       "score": "33.3%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 1149,
+      "elapsed_ms": 806,
       "categories": [
         {
           "category": "cmdi",
@@ -381,7 +381,7 @@
       "fpr": "0.0%",
       "score": "94.7%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 778,
+      "elapsed_ms": 738,
       "categories": [
         {
           "category": "cmdi",
@@ -463,7 +463,7 @@
       "fpr": "0.0%",
       "score": "78.9%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 815,
+      "elapsed_ms": 761,
       "categories": [
         {
           "category": "css_injection",
@@ -586,7 +586,7 @@
       "fpr": "0.0%",
       "score": "80.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 1609,
+      "elapsed_ms": 1158,
       "categories": [
         {
           "category": "codeinj",
@@ -678,7 +678,7 @@
       "fpr": "0.0%",
       "score": "2.3%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 20217,
+      "elapsed_ms": 13121,
       "categories": [
         {
           "category": "CWE113_HTTP_Response_Splitting",
@@ -2414,15 +2414,15 @@
       "recall_only": true,
       "excluded_from_overall": true,
       "tests": 40547,
-      "tp": 1260,
+      "tp": 1194,
       "tn": 0,
       "fp": 0,
-      "fn": 39287,
-      "tpr": "3.1%",
+      "fn": 39353,
+      "tpr": "2.9%",
       "fpr": "0.0%",
-      "score": "3.1%",
+      "score": "2.9%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 19733,
+      "elapsed_ms": 14895,
       "categories": [
         {
           "category": "CWE111_Unsafe_JNI",
@@ -2435,10 +2435,10 @@
         {
           "category": "CWE113_HTTP_Response_Splitting",
           "cwe": "CWE-113",
-          "tp": 1260,
+          "tp": 1194,
           "tn": 0,
           "fp": 0,
-          "fn": 936
+          "fn": 1002
         },
         {
           "category": "CWE114_Process_Control",
@@ -3637,29 +3637,7 @@
         "CWE113_HTTP_Response_Splitting__PropertiesFile_setHeaderServlet_75b",
         "CWE113_HTTP_Response_Splitting__PropertiesFile_setHeaderServlet_81_bad",
         "CWE113_HTTP_Response_Splitting__PropertiesFile_setHeaderServlet_81_goodG2B",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_01",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_02",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_03",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_04",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_05",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_06",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_07",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_08",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_09",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_10",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_11",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_12",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_13",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_14",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_15",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_16",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_17",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_21",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_22b",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_31",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_41",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_42",
-        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_45",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_51b",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_52c",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_53d",
@@ -3672,29 +3650,7 @@
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_75b",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_81_bad",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_81_goodG2B",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_01",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_02",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_03",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_04",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_05",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_06",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_07",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_08",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_09",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_10",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_11",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_12",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_13",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_14",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_15",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_16",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_17",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_21",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_22b",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_31",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_41",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_42",
-        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_45",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_51b",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_52c",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_53d",
@@ -3707,29 +3663,7 @@
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_75b",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_81_bad",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_81_goodG2B",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_01",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_02",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_03",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_04",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_05",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_06",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_07",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_08",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_09",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_10",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_11",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_12",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_13",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_14",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_15",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_16",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_17",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_21",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_22b",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_31",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_41",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_42",
-        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_45",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_51b",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_52c",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_53d",
@@ -4819,7 +4753,29 @@
         "CWE113_HTTP_Response_Splitting__PropertiesFile_setHeaderServlet_81_base",
         "CWE113_HTTP_Response_Splitting__PropertiesFile_setHeaderServlet_81_goodB2G",
         "CWE113_HTTP_Response_Splitting__PropertiesFile_setHeaderServlet_81a",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_01",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_02",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_03",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_04",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_05",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_06",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_07",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_08",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_09",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_10",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_11",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_12",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_13",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_14",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_15",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_16",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_17",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_21",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_22a",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_31",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_41",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_42",
+        "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_45",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_51a",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_52a",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_52b",
@@ -4845,7 +4801,29 @@
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_81_base",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_81_goodB2G",
         "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_81a",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_01",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_02",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_03",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_04",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_05",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_06",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_07",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_08",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_09",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_10",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_11",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_12",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_13",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_14",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_15",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_16",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_17",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_21",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_22a",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_31",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_41",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_42",
+        "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_45",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_51a",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_52a",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_52b",
@@ -4871,7 +4849,29 @@
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_81_base",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_81_goodB2G",
         "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_81a",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_01",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_02",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_03",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_04",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_05",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_06",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_07",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_08",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_09",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_10",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_11",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_12",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_13",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_14",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_15",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_16",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_17",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_21",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_22a",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_31",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_41",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_42",
+        "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_45",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_51a",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_52a",
         "CWE113_HTTP_Response_Splitting__Property_setHeaderServlet_52b",
@@ -43889,7 +43889,7 @@
       "fpr": "0.0%",
       "score": "40.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 1074,
+      "elapsed_ms": 919,
       "categories": [
         {
           "category": "codeinj",
@@ -43949,7 +43949,7 @@
       "fpr": "0.0%",
       "score": "100.0%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 871,
+      "elapsed_ms": 794,
       "categories": [
         {
           "category": "cmdi",
@@ -44044,7 +44044,7 @@
       "fpr": "0.2%",
       "score": "96.9%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 9487,
+      "elapsed_ms": 9199,
       "categories": [
         {
           "category": "cmdi",
@@ -45567,15 +45567,15 @@
       "benchmark": "pygoat",
       "dataset_revision": "19d17cc8874861142b330636d068bbde54e86b85",
       "tests": 26,
-      "tp": 9,
+      "tp": 10,
       "tn": 11,
       "fp": 0,
-      "fn": 6,
-      "tpr": "60.0%",
+      "fn": 5,
+      "tpr": "66.7%",
       "fpr": "0.0%",
-      "score": "60.0%",
+      "score": "66.7%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 1604,
+      "elapsed_ms": 1552,
       "categories": [
         {
           "category": "cmdi",
@@ -45644,10 +45644,10 @@
         {
           "category": "xss",
           "cwe": "CWE-79",
-          "tp": 0,
+          "tp": 1,
           "tn": 0,
           "fp": 0,
-          "fn": 3
+          "fn": 2
         },
         {
           "category": "xxe",
@@ -45667,12 +45667,12 @@
         "introduction/views.py:insec_des_lab",
         "introduction/views.py:sql_lab",
         "introduction/views.py:ssrf_lab",
-        "introduction/views.py:ssrf_lab2"
+        "introduction/views.py:ssrf_lab2",
+        "introduction/views.py:xss_lab"
       ],
       "missed_cases": [
         "introduction/views.py:crypto_failure_lab",
         "introduction/views.py:ssti_lab",
-        "introduction/views.py:xss_lab",
         "introduction/views.py:xss_lab2",
         "introduction/views.py:xss_lab3",
         "introduction/views.py:xxe_parse"
@@ -45685,15 +45685,15 @@
       "language": "Rust",
       "benchmark": "rust-synthetic",
       "tests": 50,
-      "tp": 33,
+      "tp": 32,
       "tn": 12,
       "fp": 1,
-      "fn": 4,
-      "tpr": "89.2%",
+      "fn": 5,
+      "tpr": "86.5%",
       "fpr": "7.7%",
-      "score": "81.5%",
+      "score": "78.8%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 797,
+      "elapsed_ms": 765,
       "categories": [
         {
           "category": "cmdi",
@@ -45706,10 +45706,10 @@
         {
           "category": "deser",
           "cwe": "CWE-502",
-          "tp": 4,
+          "tp": 3,
           "tn": 1,
           "fp": 0,
-          "fn": 2
+          "fn": 3
         },
         {
           "category": "log_injection",
@@ -45767,7 +45767,6 @@
         "cmdi_spawn_shell",
         "cmdi_tokio_process",
         "deser_ron_file",
-        "deser_serde_json_untrusted",
         "deser_toml_untrusted",
         "deser_yaml_network",
         "log_injection_basic",
@@ -45799,7 +45798,8 @@
         "cmdi_axum_body_to_command",
         "cmdi_stdin_to_command",
         "deser_bincode_network",
-        "deser_msgpack_network"
+        "deser_msgpack_network",
+        "deser_serde_json_untrusted"
       ],
       "spurious_cases": [
         "open_redirect_safe_relative"
@@ -45820,7 +45820,7 @@
       "fpr": "10.0%",
       "score": "78.4%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 1539,
+      "elapsed_ms": 965,
       "categories": [
         {
           "category": "aliasing",
@@ -46054,7 +46054,7 @@
       "fpr": "0.0%",
       "score": "66.7%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 3654,
+      "elapsed_ms": 2047,
       "categories": [
         {
           "category": "cmdi",
@@ -46108,15 +46108,15 @@
       "benchmark": "webgoat",
       "dataset_revision": "872d6149d4ef29e4929c2f4eda279f7fbedc52e8",
       "tests": 29,
-      "tp": 16,
+      "tp": 15,
       "tn": 8,
       "fp": 0,
-      "fn": 5,
-      "tpr": "76.2%",
+      "fn": 6,
+      "tpr": "71.4%",
       "fpr": "0.0%",
-      "score": "76.2%",
+      "score": "71.4%",
       "score_rule": "tpr - fpr",
-      "elapsed_ms": 1466,
+      "elapsed_ms": 1408,
       "categories": [
         {
           "category": "deserialization",
@@ -46137,10 +46137,10 @@
         {
           "category": "sqli",
           "cwe": "CWE-89",
-          "tp": 12,
+          "tp": 11,
           "tn": 5,
           "fp": 0,
-          "fn": 1
+          "fn": 2
         },
         {
           "category": "ssrf",
@@ -46160,7 +46160,6 @@
         }
       ],
       "detected_cases": [
-        "src/main/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpoint.java",
         "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadBase.java",
         "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java",
         "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
@@ -46179,6 +46178,7 @@
       ],
       "missed_cases": [
         "src/main/java/org/dummy/insecure/framework/VulnerableTaskHolder.java",
+        "src/main/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpoint.java",
         "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUpload.java",
         "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallengeLogin.java",
         "src/main/java/org/owasp/webgoat/lessons/xss/DOMCrossSiteScripting.java",

@@ -3,15 +3,15 @@
   "language": "Rust",
   "benchmark": "cwe-bench-rust",
   "tests": 30,
-  "tp": 12,
+  "tp": 11,
   "tn": 12,
   "fp": 0,
-  "fn": 6,
-  "tpr": "66.7%",
+  "fn": 7,
+  "tpr": "61.1%",
   "fpr": "0.0%",
-  "score": "66.7%",
+  "score": "61.1%",
   "score_rule": "tpr - fpr",
-  "elapsed_ms": 748,
+  "elapsed_ms": 828,
   "categories": [
     {
       "category": "cmdi",
@@ -24,10 +24,10 @@
     {
       "category": "deser",
       "cwe": "CWE-502",
-      "tp": 2,
+      "tp": 1,
       "tn": 2,
       "fp": 0,
-      "fn": 1
+      "fn": 2
     },
     {
       "category": "pathtraver",
@@ -70,7 +70,6 @@
     "RustTest00008",
     "RustTest00011",
     "RustTest00015",
-    "RustTest00016",
     "RustTest00019",
     "RustTest00021",
     "RustTest00026",
@@ -79,6 +78,7 @@
   "missed_cases": [
     "RustTest00010",
     "RustTest00013",
+    "RustTest00016",
     "RustTest00018",
     "RustTest00023",
     "RustTest00025",
